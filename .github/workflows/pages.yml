@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: gh-pages
@@ -32,6 +34,7 @@ jobs:
       - run: touch out/.nojekyll
       - name: Publish built site to gh-pages branch
         run: |
+          GITHUB_TOKEN="${{ github.token }}"
           cd out
           git init -q
           git checkout -q -b gh-pages
