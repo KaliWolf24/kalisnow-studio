@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - name: Restore binary assets
         run: |
+          mkdir -p public src/app
           base64 -d assets-base64/og.jpg.b64 > public/og.jpg
           base64 -d assets-base64/favicon.ico.b64 > src/app/favicon.ico
           sha256sum -c assets-base64/SHA256SUMS
